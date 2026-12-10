@@ -88,7 +88,7 @@
       "classification": "fork_owned",
       "owner": "pennixrv",
       "change_summary": "Public, privacy-safe provenance projection included in the npm package.",
-      "shipped_sha256": "4052c443824b8c49f420397131d9a7829d0e6e95f9bfbb4b2a8620e7a8db9395"
+      "shipped_sha256": "d170521612b72e4082ee97b3f7a6b63c5b1389f7f76cf6bf6945f66ab5c9bf1a"
     },
     {
       "path": "scripts/lib/LICENSE.fast-context-mcp",
