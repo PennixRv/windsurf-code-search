@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "package": "@pennixrv/windsurf-code-search@0.1.18",
+  "package": "@pennixrv/windsurf-code-search@0.1.19",
   "baseline": {
     "repository": "https://github.com/PennixRv/windsurf-code-search",
     "commit": "d5ebd5522295d21c1a4d6fcf05580e069104c5d6"
@@ -74,7 +74,7 @@
       "classification": "fork_owned",
       "owner": "pennixrv",
       "change_summary": "Patch release identity and exact individual-file runtime allowlist.",
-      "shipped_sha256": "65f6f2eef57e040577b0d63da6354afbbb603080053c1570f88714b4d0eec859"
+      "shipped_sha256": "0082b69ea6037958fea7c7eae492998559e0ad4eb874ee67980077c288deb78c"
     },
     {
       "path": "references/script-contract.md",
@@ -88,7 +88,7 @@
       "classification": "fork_owned",
       "owner": "pennixrv",
       "change_summary": "Public, privacy-safe provenance projection included in the npm package.",
-      "shipped_sha256": "d170521612b72e4082ee97b3f7a6b63c5b1389f7f76cf6bf6945f66ab5c9bf1a"
+      "shipped_sha256": "3db5af0d8f01dfebea7181bf595c18a5bca5ac9af103bfd9d810e4023fef1b80"
     },
     {
       "path": "scripts/lib/LICENSE.fast-context-mcp",
