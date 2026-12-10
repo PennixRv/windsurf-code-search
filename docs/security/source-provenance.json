@@ -45,8 +45,8 @@
       "path": "README.md",
       "classification": "fork_owned",
       "owner": "pennixrv",
-      "change_summary": "Anchor-based source selection with bounded session recovery, envelope and answer-shape repair, locally grounded implementation evidence recovery, and fixed remote failure documentation.",
-      "shipped_sha256": "c33613623e0eca2c3ac58dc581933286d4ebfe827a8774fc75354c20beea20d9"
+      "change_summary": "Search coverage, per-file and global match frontiers, Unicode-safe match windows, and invocation-pinned read coordinates with caller-owned final verification.",
+      "shipped_sha256": "b30a0b218a0c7bee1f966549d8aea4f4eff99ccc63e4920d0659d44337110efc"
     },
     {
       "path": "SKILL.md",
@@ -126,8 +126,8 @@
       "path": "scripts/lib/executor.mjs",
       "classification": "fork_owned",
       "owner": "pennixrv",
-      "change_summary": "Guarded local primitives, fixed ripgrep invocation, bounded local evidence ranking, and relative test-import recovery for same-search candidate revalidation.",
-      "shipped_sha256": "87ff4c758764c601a53e0398cc0ff79af46edad7a27bea96f474e1d032a2f5cb"
+      "change_summary": "Guarded local primitives, bounded ripgrep with separate per-file and global match frontiers, Unicode-safe submatch windows, and local implementation/import evidence recovery.",
+      "shipped_sha256": "c938a99101e105245cca52a6d1f43ec603695539d5696d43f34862ef38968bd4"
     },
     {
       "path": "scripts/lib/lifecycle.mjs",
@@ -140,8 +140,8 @@
       "path": "scripts/lib/path-guard.mjs",
       "classification": "fork_owned",
       "owner": "pennixrv",
-      "change_summary": "Canonical containment, immutable deny set, bounded walking, internal deadline provenance, and locally generated read-range grounding.",
-      "shipped_sha256": "cf8b5631ede6e6368fe80ae28fb6c42dc6353642ddf1a92b326dabc515cf3393"
+      "change_summary": "Canonical containment, immutable deny set, bounded walking, shared descriptor/path version checks, invocation-pinned read coordinates, and surrogate-safe source windows.",
+      "shipped_sha256": "2c58b408ce6af344dc72be1512ab538e9a9e30bb5575f56fae0455a80306fdab"
     },
     {
       "path": "scripts/lib/protobuf.mjs",

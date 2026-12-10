@@ -9,7 +9,10 @@ import { runBoundedProcess, ToolExecutor } from "../scripts/lib/executor.mjs";
 function matchEvent(path, text = "needle\n", lineNumber = 1) {
   return `${JSON.stringify({
     type: "match",
-    data: { path: { text: path }, lines: { text }, line_number: lineNumber },
+    data: {
+      path: { text: path }, lines: { text }, line_number: lineNumber,
+      submatches: [{ start: 0, end: Buffer.byteLength(text.trimEnd()) }],
+    },
   })}\n`;
 }
 
@@ -47,7 +50,7 @@ test("executor uses approved files, fixed rg JSON argv, and minimal environment"
     assert.equal(call.binary, "/opt/rg");
     assert.deepEqual(call.args.slice(0, 9), [
       "--no-config", "--no-ignore", "--no-follow", "--json", "--max-count",
-      "50", "--regexp", "-n --hidden SENTINEL", "--",
+      "51", "--regexp", "-n --hidden SENTINEL", "--",
     ]);
     assert.deepEqual(call.options.env, { LANG: "C", LC_ALL: "C", RIPGREP_CONFIG_PATH: "" });
     assert.ok(call.args.every((arg) => !arg.includes(".env")));
@@ -165,6 +168,29 @@ test("executor exposes closed typed failures without child details", async () =>
   }
 });
 
+test("rg rejects missing or invalid UTF-8 submatch offsets", async () => {
+  const root = mkdtempSync(join(tmpdir(), "fast-context-rg-offsets-"));
+  writeFileSync(join(root, "ok.mjs"), "needle\n");
+  const budget = new ResourceBudget();
+  try {
+    for (const submatches of [undefined, [], [{ start: -1, end: 6 }], [{ start: 0, end: 100 }]]) {
+      const executor = new ToolExecutor(new PathGuard(root), {
+        budget,
+        rgBinary: "/synthetic/rg",
+        async runProcess(_binary, args) {
+          const event = JSON.parse(matchEvent(args.at(-1)));
+          event.data.submatches = submatches;
+          return { status: 0, stdout: JSON.stringify(event) };
+        },
+      });
+      await assert.rejects(executor.rg("needle", "/codebase/ok.mjs"), { code: "FC_TOOL_UNAVAILABLE" });
+    }
+  } finally {
+    budget.dispose();
+    rmSync(root, { recursive: true, force: true });
+  }
+});
+
 test("rg searches batches beyond file 512 and preserves truncation when enumeration stops", async () => {
   const root = mkdtempSync(join(tmpdir(), "fast-context-rg-batches-"));
   for (let index = 0; index < 513; index += 1) {
@@ -173,6 +199,7 @@ test("rg searches batches beyond file 512 and preserves truncation when enumerat
   writeFileSync(join(root, "z-target.mjs"), "needle\n");
   const completeBudget = new ResourceBudget();
   const limitedBudget = new ResourceBudget({ limits: { MAX_WALK_FILES: 512 } });
+  const cappedBudget = new ResourceBudget();
   try {
     let completeCalls = 0;
     const complete = new ToolExecutor(new PathGuard(root), {
@@ -207,9 +234,34 @@ test("rg searches batches beyond file 512 and preserves truncation when enumerat
     assert.equal(limitedResult.output, "(no matches in visited files)");
     assert.equal(limitedCalls, 4);
     assert.ok(limitedResult.continuation);
+
+    writeFileSync(join(root, "file-000.mjs"), "needle\n".repeat(51));
+    let cappedCalls = 0;
+    const capped = new ToolExecutor(new PathGuard(root), {
+      budget: cappedBudget,
+      rgBinary: "/opt/rg",
+      async runProcess(_binary, args) {
+        cappedCalls += 1;
+        const files = args.slice(args.indexOf("--") + 1);
+        const first = files.find((file) => file.endsWith("file-000.mjs"));
+        const target = files.find((file) => file.endsWith("z-target.mjs"));
+        const stdout = (first ? Array.from({ length: 51 }, (_, index) => (
+          matchEvent(first, "needle\n", index + 1)
+        )).join("") : "") + (target ? matchEvent(target) : "");
+        return { status: stdout ? 0 : 1, stdout };
+      },
+    });
+    const cappedResult = await capped.rg("needle", "/codebase");
+    assert.equal(cappedCalls, 5);
+    assert.equal(cappedResult.status, "truncated");
+    assert.equal(cappedResult.reason, "file_match_limit");
+    assert.equal(cappedResult.visited.matches, 51);
+    assert.match(cappedResult.output, /\/codebase\/z-target\.mjs:1:needle/);
+    assert.deepEqual(cappedResult.continuation, { next_path: "/codebase/file-000.mjs", next_line: 51 });
   } finally {
     completeBudget.dispose();
     limitedBudget.dispose();
+    cappedBudget.dispose();
     rmSync(root, { recursive: true, force: true });
   }
 });

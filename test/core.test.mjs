@@ -149,6 +149,44 @@ function decodeRequestFrame(body) {
   return gunzipSync(body.subarray(5));
 }
 
+test("read then edit rejects stale coordinates even when the old range still exists", async () => {
+  const root = fixture();
+  let streamCalls = 0;
+  try {
+    const guard = new PathGuard(root);
+    const result = await search({
+      query: "find candidate",
+      guard,
+      apiKey: syntheticKey,
+      fetchImpl: async (url) => {
+        if (url.includes("GetUserJwt") || url.includes("CheckUserMessageRateLimit")) {
+          return response(protoString("eyJ.synthetic.jwt"));
+        }
+        streamCalls += 1;
+        if (streamCalls === 2) {
+          writeFileSync(join(root, "src", "candidate.mjs"), "// new first line\nexport const candidate = true;\n");
+        }
+        const frame = streamCalls === 1
+          ? restrictedExecFrame({
+            command1: { type: "readfile", file: "/codebase/src/candidate.mjs", start_line: 1, end_line: 1 },
+          })
+          : answerFrame();
+        return response(connectResponse([frame]), {
+          headers: { "Connect-Content-Encoding": "gzip" },
+        });
+      },
+    });
+    assert.equal(streamCalls, 2);
+    assert.equal(result.status, "truncated");
+    assert.deepEqual(result.candidates, []);
+    assert.ok(result.coverage.reasons.includes("candidate_changed"));
+    assert.ok(result.projection.rejection_reasons.includes("remote_candidate_file_changed"));
+    assert.equal(result.projection.recovered_candidates, 0);
+  } finally {
+    rmSync(root, { recursive: true, force: true });
+  }
+});
+
 test("search preflights the upstream model route and locally revalidates candidates", async () => {
   const root = fixture();
   const calls = [];
@@ -1858,6 +1896,7 @@ test("a valid implementation answer does not expose unrelated rg exploration hit
             path: { text: unrelatedPath },
             lines: { text: "export const pricing = true;\n" },
             line_number: 1,
+            submatches: [{ start: 0, end: 6 }],
           },
         })}\n`,
       };
