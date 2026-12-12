@@ -88,7 +88,7 @@
       "classification": "fork_owned",
       "owner": "pennixrv",
       "change_summary": "Public, privacy-safe provenance projection included in the npm package.",
-      "shipped_sha256": "f3856967ec635420764c5c9b3edc3e7b050ab58ae6fbac440e1fb354e25fd049"
+      "shipped_sha256": "eaa24ae63c27b9a6183249c3607088b442eae9a6229418d70256429c1aba4b26"
     },
     {
       "path": "scripts/lib/LICENSE.fast-context-mcp",
@@ -127,7 +127,7 @@
       "classification": "fork_owned",
       "owner": "pennixrv",
       "change_summary": "Guarded local primitives, bounded ripgrep with separate per-file and global match frontiers, Unicode-safe submatch windows, and local implementation/import evidence recovery.",
-      "shipped_sha256": "c938a99101e105245cca52a6d1f43ec603695539d5696d43f34862ef38968bd4"
+      "shipped_sha256": "bbfc690eb078a3da46613f0d64ec7eb653949e9f1046790081ca6c22080c2ae0"
     },
     {
       "path": "scripts/lib/lifecycle.mjs",
@@ -141,7 +141,7 @@
       "classification": "fork_owned",
       "owner": "pennixrv",
       "change_summary": "Canonical containment, immutable deny set, bounded walking, shared descriptor/path version checks, invocation-pinned read coordinates, and surrogate-safe source windows.",
-      "shipped_sha256": "2c58b408ce6af344dc72be1512ab538e9a9e30bb5575f56fae0455a80306fdab"
+      "shipped_sha256": "8c0f671fa5cc6045877a07f080200779ccbb4b10637bdc6140bc42743b2ad5b4"
     },
     {
       "path": "scripts/lib/protobuf.mjs",

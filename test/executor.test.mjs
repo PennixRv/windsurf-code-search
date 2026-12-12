@@ -26,6 +26,31 @@ function processExists(pid) {
   }
 }
 
+test("same-call file reads keep separate ranges and reject a change before reuse", async () => {
+  const root = mkdtempSync(join(tmpdir(), "fast-context-read-batch-"));
+  const local = join(root, "source.mjs");
+  writeFileSync(local, "first\nsecond\n");
+  try {
+    const command = { type: "readfile", file: "/codebase/source.mjs", start_line: 1, end_line: 1 };
+    const tool = new ToolExecutor(new PathGuard(root), {
+      onCommandResult({ command_index }) {
+        if (command_index === "command2") writeFileSync(local, "changed version\n");
+      },
+    });
+    const output = await tool.execToolCall({
+      command1: command,
+      command2: { ...command, start_line: 2, end_line: 2 },
+      command3: command,
+    });
+    assert.match(output, /1:first/);
+    assert.match(output, /2:second/);
+    assert.match(output, /candidate_changed/);
+    assert.doesNotMatch(output, /changed version/);
+  } finally {
+    rmSync(root, { recursive: true, force: true });
+  }
+});
+
 test("executor uses approved files, fixed rg JSON argv, and minimal environment", async () => {
   const root = mkdtempSync(join(tmpdir(), "fast-context-exec-"));
   mkdirSync(join(root, "src"));

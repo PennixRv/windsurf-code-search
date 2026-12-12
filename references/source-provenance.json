@@ -40,9 +40,9 @@
     "scripts/lib/credentials.mjs": "32c97b2d40936a0fc6cca5d003d188e7969a9f3e6738e9cde5d3b17fd97d00e5",
     "scripts/lib/core.mjs": "0ffeb23782e12b4e41152d7cabf9bd0875c910d9cc19e2f865a36758328d9029",
     "scripts/lib/devin-credential-helper.mjs": "803ef84423c90b78f6c6a7ad410a2a8f2d5fd417ec2fac1d3654b770d99d3301",
-    "scripts/lib/executor.mjs": "c938a99101e105245cca52a6d1f43ec603695539d5696d43f34862ef38968bd4",
+    "scripts/lib/executor.mjs": "bbfc690eb078a3da46613f0d64ec7eb653949e9f1046790081ca6c22080c2ae0",
     "scripts/lib/lifecycle.mjs": "191ac6908d8122be10b5091330be148ce02441cb4ac2e6417fc72a92e26ab2d9",
-    "scripts/lib/path-guard.mjs": "2c58b408ce6af344dc72be1512ab538e9a9e30bb5575f56fae0455a80306fdab",
+    "scripts/lib/path-guard.mjs": "8c0f671fa5cc6045877a07f080200779ccbb4b10637bdc6140bc42743b2ad5b4",
     "scripts/lib/protobuf.mjs": "be21011475d2623b993a6baced0d829ca0c36f0d871fe2c3fb5b439079c8b88a",
     "scripts/lib/public-error.mjs": "c2a412470632aa50b7db1a946681a471da166c18529a3de569327e77c50cf2b3"
   },
