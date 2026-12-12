@@ -160,7 +160,9 @@ test("workflow permissions isolate validation, release, and npm publication", ()
   assert.match(publish, /INSTALLED=false/);
   assert.match(publish, /test "\$INSTALLED" = true/);
   assert.match(publish, /sleep 10/);
-  assert.match(publish, /curl --fail --retry 12 --retry-delay 5 --location/);
+  assert.match(publish, /000\|404\|429\|5\?\?\) sleep 10/);
+  assert.match(publish, /test "\$DOWNLOADED" = true/);
+  assert.match(publish, /npm install --prefer-online --ignore-scripts/);
   assert.match(publish, /EXPECTED_TARBALL_SHA256/);
   assert.match(publish, /sha256sum "\$VERIFY_DIR\/registry\.tgz"/);
 });

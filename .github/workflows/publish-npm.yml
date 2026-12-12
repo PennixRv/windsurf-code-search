@@ -150,13 +150,24 @@ jobs:
           VERSION="$(node -p "require('./package.json').version")"
           VERIFY_DIR="$(mktemp -d)"
           PACKAGE_LEAF="${PACKAGE##*/}"
-          curl --fail --retry 12 --retry-delay 5 --location \
-            "https://registry.npmjs.org/$PACKAGE/-/$PACKAGE_LEAF-$VERSION.tgz" \
-            --output "$VERIFY_DIR/registry.tgz"
+          TARBALL="https://registry.npmjs.org/$PACKAGE/-/$PACKAGE_LEAF-$VERSION.tgz"
+          DOWNLOADED=false
+          for attempt in {1..18}; do
+            code="$(curl --silent --show-error --location --max-time 30 \
+              --header 'Cache-Control: no-cache' --output "$VERIFY_DIR/registry.tgz" \
+              --write-out '%{http_code}' \
+              "$TARBALL?publication=$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT-$attempt")" || code=000
+            case "$code" in
+              200) DOWNLOADED=true; break ;;
+              000|404|429|5??) sleep 10 ;;
+              *) echo "Unexpected HTTP status from public npm: $code"; exit 1 ;;
+            esac
+          done
+          test "$DOWNLOADED" = true
           test "$(sha256sum "$VERIFY_DIR/registry.tgz" | awk '{print $1}')" = "$EXPECTED_TARBALL_SHA256"
           INSTALLED=false
           for attempt in 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18; do
-            if npm install --ignore-scripts --no-audit --no-fund --prefix "$VERIFY_DIR" "$PACKAGE@$VERSION"; then
+            if npm install --prefer-online --ignore-scripts --no-audit --no-fund --prefix "$VERIFY_DIR" "$PACKAGE@$VERSION"; then
               INSTALLED=true
               break
             fi
