@@ -1012,6 +1012,38 @@ test("persistent stream capacity rejection refreshes the bounded session once", 
   }
 });
 
+test("mixed retryable stream failures do not qualify for capacity session refresh", async () => {
+  for (const first of ["unavailable", "http_rate_limited"]) {
+    const root = fixture();
+    let streamCalls = 0;
+    let jwtCalls = 0;
+    try {
+      await assert.rejects(search({
+        query: "find candidate",
+        guard: new PathGuard(root),
+        apiKey: syntheticKey,
+        waitImpl: async () => {},
+        fetchImpl: async (url) => {
+          if (url.includes("GetUserJwt")) {
+            jwtCalls += 1;
+            return response(protoString("eyJ.synthetic.jwt"));
+          }
+          if (url.includes("CheckUserMessageRateLimit")) return response(protoString("available"));
+          streamCalls += 1;
+          if (streamCalls === 1 && first === "http_rate_limited") return response(Buffer.alloc(0), { status: 429 });
+          return response(connectResponse([], {
+            end: { error: { code: streamCalls === 1 ? first : "resource_exhausted" } },
+          }), { headers: { "Connect-Content-Encoding": "gzip" } });
+        },
+      }), { code: "FC_REMOTE_UNAVAILABLE" });
+      assert.equal(jwtCalls, 1, first);
+      assert.equal(streamCalls, 3, first);
+    } finally {
+      rmSync(root, { recursive: true, force: true });
+    }
+  }
+});
+
 test("persistent stream capacity rejection stops after two bounded session refreshes", async () => {
   const root = fixture();
   const protocolEvents = [];

@@ -46,14 +46,14 @@
       "classification": "fork_owned",
       "owner": "pennixrv",
       "change_summary": "Search coverage, per-file and global match frontiers, Unicode-safe match windows, and invocation-pinned read coordinates with caller-owned final verification.",
-      "shipped_sha256": "b30a0b218a0c7bee1f966549d8aea4f4eff99ccc63e4920d0659d44337110efc"
+      "shipped_sha256": "fee1ae2c9e2b283a0f7e002ee29aece2474fa265a392fa396b3de1c82b299af8"
     },
     {
       "path": "SKILL.md",
       "classification": "fork_owned",
       "owner": "pennixrv",
       "change_summary": "Pennix Skill identity, anchor-based text/CodeGraph/semantic source routing, Context Mode CLI transport and source-tagged unverified candidate processing, managed PATH invocation and bounded coverage interpretation.",
-      "shipped_sha256": "050c6453f6ec5eb37791bd555891edb19cf0d3f4ccf037ff273d916299049979"
+      "shipped_sha256": "da893482391557d27c392521d0425929c0f2f2fd4423cfab6a42e57440c2089d"
     },
     {
       "path": "agents/openai.yaml",
@@ -81,14 +81,14 @@
       "classification": "fork_owned",
       "owner": "pennixrv",
       "change_summary": "Finite CLI with bounded upstream session recovery, strict envelope and answer-shape correction, local evidence projection, credential-source, and redacted remote-error contract.",
-      "shipped_sha256": "ad1a76271c6fd55cc02e29a0626ba749b0811c724cf8f6a22e9228a7c5d9959c"
+      "shipped_sha256": "c0ac705926653406dbd4f2e30507cb86a80d9698700034cc804171838aea573c"
     },
     {
       "path": "references/source-provenance.json",
       "classification": "fork_owned",
       "owner": "pennixrv",
       "change_summary": "Public, privacy-safe provenance projection included in the npm package.",
-      "shipped_sha256": "3db5af0d8f01dfebea7181bf595c18a5bca5ac9af103bfd9d810e4023fef1b80"
+      "shipped_sha256": "f3856967ec635420764c5c9b3edc3e7b050ab58ae6fbac440e1fb354e25fd049"
     },
     {
       "path": "scripts/lib/LICENSE.fast-context-mcp",
@@ -106,7 +106,7 @@
       "classification": "fork_owned",
       "owner": "pennixrv",
       "change_summary": "Bounded protocol client with safe command/answer envelope repair, one per-request format replacement, non-erasing answer-shape correction, fixed session recovery, single implementation/import evidence projection, strict local ranges, fixed internal diagnostics, and deterministic executor dependency injection for offline tests.",
-      "shipped_sha256": "84d5aed3888b80c3ef9351b6e9d0d3ad7d1688440dc5831f4f79c9ff72e6f0f3"
+      "shipped_sha256": "0ffeb23782e12b4e41152d7cabf9bd0875c910d9cc19e2f865a36758328d9029"
     },
     {
       "path": "scripts/lib/credentials.mjs",
