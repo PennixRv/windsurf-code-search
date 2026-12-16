@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "package": "@pennixrv/windsurf-code-search@0.1.20",
+  "package": "@pennixrv/windsurf-code-search@0.1.21",
   "baseline": {
     "repository": "https://github.com/PennixRv/windsurf-code-search",
     "commit": "d5ebd5522295d21c1a4d6fcf05580e069104c5d6"
@@ -46,21 +46,21 @@
       "classification": "fork_owned",
       "owner": "pennixrv",
       "change_summary": "Search coverage, per-file and global match frontiers, Unicode-safe match windows, and invocation-pinned read coordinates with caller-owned final verification.",
-      "shipped_sha256": "fee1ae2c9e2b283a0f7e002ee29aece2474fa265a392fa396b3de1c82b299af8"
+      "shipped_sha256": "1bc8e71b5c8f2892df080c7b64bcce02b75823c09bc4ab31ff357888cf4fd43a"
     },
     {
       "path": "SKILL.md",
       "classification": "fork_owned",
       "owner": "pennixrv",
       "change_summary": "Pennix Skill identity, anchor-based text/CodeGraph/semantic source routing, Context Mode CLI transport and source-tagged unverified candidate processing, managed PATH invocation and bounded coverage interpretation.",
-      "shipped_sha256": "da893482391557d27c392521d0425929c0f2f2fd4423cfab6a42e57440c2089d"
+      "shipped_sha256": "08b11d4c7171b777a01e8ca8792fb2665d1f06fb6bb0c8220fcb339fab2986a8"
     },
     {
       "path": "agents/openai.yaml",
       "classification": "fork_owned",
       "owner": "pennixrv",
       "change_summary": "Implicit invocation metadata for clear semantic location requests without useful code anchors.",
-      "shipped_sha256": "b23ecdefb80a7fc504d203b04d2f203fa703f1f6f3ae2622ce128be098e8b95c"
+      "shipped_sha256": "87bc8bbbe224a1438e26f8c68f54802ae21310c5494264af0341adde65b57fad"
     },
     {
       "path": "bin/windsurf-code-search",
@@ -74,21 +74,21 @@
       "classification": "fork_owned",
       "owner": "pennixrv",
       "change_summary": "Patch release identity and exact individual-file runtime allowlist.",
-      "shipped_sha256": "e729b65077a0bad7a806773977d2458685bbc8bd75e50a39b3052761c9d34327"
+      "shipped_sha256": "ccb14982b166666ab797a83d4eb4ba82e6cc1cefba711693dde86911b2c1bbf5"
     },
     {
       "path": "references/script-contract.md",
       "classification": "fork_owned",
       "owner": "pennixrv",
       "change_summary": "Finite CLI with bounded upstream session recovery, strict envelope and answer-shape correction, local evidence projection, credential-source, and redacted remote-error contract.",
-      "shipped_sha256": "c0ac705926653406dbd4f2e30507cb86a80d9698700034cc804171838aea573c"
+      "shipped_sha256": "a3f5a9d3b5008ed1a9894c2cf5e1f667e887da80b24536bad7d4bb22c3f967da"
     },
     {
       "path": "references/source-provenance.json",
       "classification": "fork_owned",
       "owner": "pennixrv",
       "change_summary": "Public, privacy-safe provenance projection included in the npm package.",
-      "shipped_sha256": "fb943ddde25582660656ee84b21261b7d5ee2bdf658cbdd333823c2a53486fdd"
+      "shipped_sha256": "84add18f5c6bc97fa645698badcad01ca951c257940f29d1c81f5df5abac3853"
     },
     {
       "path": "scripts/lib/LICENSE.fast-context-mcp",
