@@ -9,6 +9,11 @@ or scope before searching.
 
 ## Use
 
+普通调用优先使用Lifecycle提供的受管PATH命令。下面的`npx --yes`示例可能从注册表获取并执行
+包，`--yes`只处理npx确认，不能代替安装／执行许可。注册MCP或额外白名单不是调用前提，
+但包获取、凭据访问和查询外送仍各有边界；已有授权须覆盖外部服务、规范项目目录及本次查询
+和拟发送的源码／工具结果。未获授权时只做本地定位，不能以隐式选中Skill推定允许外送。
+
 Pass an existing project directory. An explicit key remains supported for the
 current process:
 
@@ -56,8 +61,9 @@ project root before any remote request.
 
 Use the returned paths only as hints and verify them with local tools. A single
 JSON result is emitted on stdout; fixed `FC_*` diagnostics are emitted on
-stderr. No MCP server, registration, approval, whitelist, or global agent
-configuration is required.
+stderr. No separate MCP server, product-specific registration, approval state, whitelist, or global
+agent configuration is required. This does not waive host permissions or authorization to obtain
+and execute the package, access credentials, or send this query and code content externally.
 
 ## Bounded coverage
 

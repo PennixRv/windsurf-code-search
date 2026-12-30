@@ -29,11 +29,11 @@
   "classification": "public-runtime-projection",
   "runtime_file_sha256": {
     "SKILL.md": "08b11d4c7171b777a01e8ca8792fb2665d1f06fb6bb0c8220fcb339fab2986a8",
-    "README.md": "1bc8e71b5c8f2892df080c7b64bcce02b75823c09bc4ab31ff357888cf4fd43a",
+    "README.md": "33e62ee8147718daecb2ae93b614533bc12f387c1ac5f24f8560cc907ddbd16a",
     "NOTICE.md": "cc25264b880d726f158bfa046bfdbe6871adb2ad86ebad3ecacad1f68410d61f",
     "LICENSE": "bb9a2ce78d8b8ca19db1bb4ddc68b02aa1959487d28fc472d8414ede53cc3df1",
     "references/script-contract.md": "a3f5a9d3b5008ed1a9894c2cf5e1f667e887da80b24536bad7d4bb22c3f967da",
-    "agents/openai.yaml": "87bc8bbbe224a1438e26f8c68f54802ae21310c5494264af0341adde65b57fad",
+    "agents/openai.yaml": "c3ba9341a0289131af273397b444bc2a889fb1d984baacd081a5bc932f98d471",
     "bin/windsurf-code-search": "5cc2f8088819f93f8d83ba174acb7e202d0ddcc99c7d55922bfb07ab1be98569",
     "scripts/windsurf-code-search.mjs": "e540b15e8f63c4bcf6d8ebab1422202b362c92b3c5b3a533285acb186a1d04d7",
     "scripts/lib/LICENSE.fast-context-mcp": "06dcddbb6908a0c6dd4a9e8ec822eea41d5a460a53089fecccc8a68049e99241",

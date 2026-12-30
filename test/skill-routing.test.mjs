@@ -11,6 +11,8 @@ test("Skill metadata preserves its callable identity and implicit invocation pol
   assert.match(metadata, /allow_implicit_invocation: true/);
   const prompt = metadata.match(/^  default_prompt: "(.+)"$/m)?.[1];
   assert.ok(prompt?.includes(`$${name}`));
+  assert.match(prompt, /本次查询和拟外送内容/);
+  assert.match(prompt, /隐式选中或已安装不代表外送授权/);
   const description = metadata.match(/^  short_description: "(.+)"$/m)?.[1];
   assert.ok(description && description.length >= 25 && description.length <= 64);
 });

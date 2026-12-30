@@ -45,8 +45,8 @@
       "path": "README.md",
       "classification": "fork_owned",
       "owner": "pennixrv",
-      "change_summary": "Search coverage, per-file and global match frontiers, Unicode-safe match windows, and invocation-pinned read coordinates with caller-owned final verification.",
-      "shipped_sha256": "1bc8e71b5c8f2892df080c7b64bcce02b75823c09bc4ab31ff357888cf4fd43a"
+      "change_summary": "Search coverage and pinned read coordinates with caller-owned verification; distinguish managed PATH, package acquisition, registration and explicit external-query authorization.",
+      "shipped_sha256": "33e62ee8147718daecb2ae93b614533bc12f387c1ac5f24f8560cc907ddbd16a"
     },
     {
       "path": "SKILL.md",
@@ -59,8 +59,8 @@
       "path": "agents/openai.yaml",
       "classification": "fork_owned",
       "owner": "pennixrv",
-      "change_summary": "Implicit invocation metadata for clear semantic location requests without useful code anchors.",
-      "shipped_sha256": "87bc8bbbe224a1438e26f8c68f54802ae21310c5494264af0341adde65b57fad"
+      "change_summary": "Implicit discovery preserves explicit authorization for the external service, canonical directory, current query and outgoing content.",
+      "shipped_sha256": "c3ba9341a0289131af273397b444bc2a889fb1d984baacd081a5bc932f98d471"
     },
     {
       "path": "bin/windsurf-code-search",
@@ -88,7 +88,7 @@
       "classification": "fork_owned",
       "owner": "pennixrv",
       "change_summary": "Public, privacy-safe provenance projection included in the npm package.",
-      "shipped_sha256": "84add18f5c6bc97fa645698badcad01ca951c257940f29d1c81f5df5abac3853"
+      "shipped_sha256": "cc533e3299e5533207b2d7c4e16172a7796c4d884300c835547a842b110afb2f"
     },
     {
       "path": "scripts/lib/LICENSE.fast-context-mcp",
