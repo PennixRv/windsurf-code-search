@@ -1,0 +1,18 @@
+{
+  "schema_version": 2,
+  "package": {
+    "name": "@pennixrv/windsurf-code-search",
+    "version": "0.1.22"
+  },
+  "source": {
+    "commit": "676bc49866bca6a10cca406de5c7ac21b3f298e0"
+  },
+  "artifacts": {
+    "provenance_sha256": "d3267f3374a7429ea8e712262817c5f59148436b3c1c290d4c06383fde296942",
+    "package_manifest_sha256": "cd3239407a1f5db39378a4cef6ac204bf7d677f379f94c36cde6e3d3f3a8212e",
+    "consumer_manifest_sha256": "352a7ed9809027022603707de7b1a5f07842468f862734a3db94d14955f58872",
+    "tarball_filename": "pennixrv-windsurf-code-search-0.1.22.tgz",
+    "tarball_sha256": "9ce5141de0d3eb920a11250e7fbc730bea001aecae5f54d5ae949833a8b71342"
+  },
+  "canonical_attestation_sha256": "9be918037d59d155fe4bd799ff18cbd3af9e522e85a4e5a7f938e6937d231293"
+}
